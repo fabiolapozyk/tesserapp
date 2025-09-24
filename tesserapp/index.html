@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TesserApp</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+
+    <header>
+        <h1>TesserApp</h1>
+        <button id="settings-btn" aria-label="Impostazioni">⚙️</button>
+    </header>
+
+    <main>
+        <!-- Homepage: Lista delle carte -->
+        <section id="home-view" class="view active">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Cerca una carta...">
+            </div>
+            <div id="card-list" class="card-list">
+                <!-- Le carte verranno inserite qui dinamicamente -->
+                <p>Nessuna carta trovata. Aggiungine una!</p>
+            </div>
+            <button id="add-card-btn-float" aria-label="Aggiungi nuova carta">+</button>
+        </section>
+
+        <!-- Aggiungi/Modifica Carta -->
+        <section id="add-edit-view" class="view">
+            <h2 id="add-edit-title">Aggiungi Carta</h2>
+            <form id="add-edit-form">
+                <input type="hidden" id="card-id">
+                <div class="form-group">
+                    <label for="card-name">Nome Supermercato</label>
+                    <input type="text" id="card-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-number">Numero Carta</label>
+                    <input type="text" id="card-number" required>
+                </div>
+                <div class="form-group">
+                    <label for="barcode-type">Tipo di Codice</label>
+                    <select id="barcode-type">
+                        <option value="CODE128">Code 128</option>
+                        <option value="EAN13">EAN-13</option>
+                        <option value="QR_CODE">QR Code</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="button" id="scan-btn">📷 Scansiona Codice</button>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="save-card-btn">Salva</button>
+                    <button type="button" id="cancel-btn">Annulla</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Dettaglio Carta -->
+        <section id="detail-view" class="view">
+            <h2 id="detail-card-name"></h2>
+            <div id="barcode-container">
+                <!-- Il codice a barre verrà generato qui -->
+            </div>
+            <p id="detail-card-number"></p>
+            <div class="detail-actions">
+                <button id="edit-card-btn">Modifica</button>
+                <button id="delete-card-btn">Elimina</button>
+                <button id="back-to-list-btn">Indietro</button>
+            </div>
+        </section>
+
+        <!-- Impostazioni -->
+        <section id="settings-view" class="view">
+            <h2>Impostazioni</h2>
+            <div class="form-group">
+                <label for="theme-select">Tema</label>
+                <select id="theme-select">
+                    <option value="light">Chiaro</option>
+                    <option value="dark">Scuro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <h3>Backup & Ripristino</h3>
+                <button id="backup-btn">Backup Dati</button>
+                <button id="restore-btn">Ripristina Dati</button>
+                <input type="file" id="restore-input" style="display: none;">
+            </div>
+             <button id="close-settings-btn">Chiudi</button>
+        </section>
+
+        <!-- Scanner View -->
+        <section id="scanner-view" class="view">
+            <video id="scanner-video" playsinline></video>
+            <div class="scanner-overlay">
+                <div class="scanner-box"></div>
+            </div>
+            <button id="close-scanner-btn">Annulla</button>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@zxing/library@latest/umd/zxing-library.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pwa.js"></script>
+
+</body>
+</html>
