@@ -233,4 +233,4 @@ Questo progetto è rilasciato sotto licenza MIT. Vedi il file `LICENSE` per i de
 
 ---
 
-**TesserApp** - Gestisci le tue carte fedeltà in modo semplice e sicuro! 🛒✨ 
+**TesserApp** - Gestisci le tue carte fedeltà in modo semplice e sicuro! 🛒✨
