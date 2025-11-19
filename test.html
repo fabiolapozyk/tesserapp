@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test TesserApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #1976D2; }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test TesserApp</h1>
+    <p>Questo file testa le funzionalità principali dell'app TesserApp.</p>
+
+    <div class="test-section">
+        <h2>📱 Test PWA</h2>
+        <div class="test-grid">
+            <button onclick="testServiceWorker()">Test Service Worker</button>
+            <button onclick="testManifest()">Test Manifest</button>
+            <button onclick="testInstallation()">Test Installazione</button>
+            <button onclick="testOffline()">Test Offline</button>
+        </div>
+        <div id="pwa-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>💾 Test Storage</h2>
+        <div class="test-grid">
+            <button onclick="testLocalStorage()">Test LocalStorage</button>
+            <button onclick="testAddCard()">Test Aggiungi Carta</button>
+            <button onclick="testSearchCards()">Test Ricerca</button>
+            <button onclick="testExportImport()">Test Export/Import</button>
+        </div>
+        <div id="storage-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📷 Test Scanner</h2>
+        <div class="test-grid">
+            <button onclick="testCameraAccess()">Test Accesso Camera</button>
+            <button onclick="testZXing()">Test ZXing Library</button>
+            <button onclick="testBarcodeGeneration()">Test Generazione Codici</button>
+        </div>
+        <div id="scanner-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎨 Test UI</h2>
+        <div class="test-grid">
+            <button onclick="testThemeToggle()">Test Cambio Tema</button>
+            <button onclick="testResponsive()">Test Responsive</button>
+            <button onclick="testAccessibility()">Test Accessibilità</button>
+        </div>
+        <div id="ui-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 Test Performance</h2>
+        <div class="test-grid">
+            <button onclick="testLoadTime()">Test Tempo Caricamento</button>
+            <button onclick="testMemoryUsage()">Test Uso Memoria</button>
+            <button onclick="testCache()">Test Cache</button>
+        </div>
+        <div id="performance-results"></div>
+    </div>
+
+    <script>
+        // Funzioni di utilità
+        function addResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            container.appendChild(div);
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        // Test PWA
+        async function testServiceWorker() {
+            clearResults('pwa-results');
+            try {
+                if ('serviceWorker' in navigator) {
+                    const registration = await navigator.serviceWorker.register('/service-worker.js');
+                    addResult('pwa-results', `Service Worker registrato: ${registration.scope}`, 'success');
+                } else {
+                    addResult('pwa-results', 'Service Worker non supportato', 'error');
+                }
+            } catch (error) {
+                addResult('pwa-results', `Errore Service Worker: ${error.message}`, 'error');
+            }
+        }
+
+        async function testManifest() {
+            clearResults('pwa-results');
+            try {
+                const response = await fetch('/manifest.json');
+                const manifest = await response.json();
+                
+                if (manifest.name && manifest.short_name) {
+                    addResult('pwa-results', `Manifest valido: ${manifest.name}`, 'success');
+                } else {
+                    addResult('pwa-results', 'Manifest incompleto', 'warning');
+                }
+            } catch (error) {
+                addResult('pwa-results', `Errore Manifest: ${error.message}`, 'error');
+            }
+        }
+
+        function testInstallation() {
+            clearResults('pwa-results');
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                addResult('pwa-results', 'App installata come PWA', 'success');
+            } else {
+                addResult('pwa-results', 'App non installata (normale)', 'info');
+            }
+        }
+
+        function testOffline() {
+            clearResults('pwa-results');
+            if (navigator.onLine) {
+                addResult('pwa-results', 'App online', 'info');
+            } else {
+                addResult('pwa-results', 'App offline', 'warning');
+            }
+        }
+
+        // Test Storage
+        function testLocalStorage() {
+            clearResults('storage-results');
+            try {
+                const testKey = 'tesserapp_test';
+                const testValue = 'test_value';
+                
+                localStorage.setItem(testKey, testValue);
+                const retrieved = localStorage.getItem(testKey);
+                localStorage.removeItem(testKey);
+                
+                if (retrieved === testValue) {
+                    addResult('storage-results', 'LocalStorage funzionante', 'success');
+                } else {
+                    addResult('storage-results', 'LocalStorage non funzionante', 'error');
+                }
+            } catch (error) {
+                addResult('storage-results', `Errore LocalStorage: ${error.message}`, 'error');
+            }
+        }
+
+        function testAddCard() {
+            clearResults('storage-results');
+            try {
+                // Simula l'aggiunta di una carta
+                const testCard = {
+                    name: 'Test Supermercato',
+                    cardNumber: '1234567890',
+                    category: 'supermercato',
+                    color: '#2196F3',
+                    notes: 'Carta di test'
+                };
+                
+                const cards = JSON.parse(localStorage.getItem('tesserapp_data') || '{"cards": []}');
+                cards.cards.push({
+                    ...testCard,
+                    id: Date.now().toString(),
+                    dateAdded: new Date().toISOString(),
+                    lastUsed: new Date().toISOString()
+                });
+                
+                localStorage.setItem('tesserapp_data', JSON.stringify(cards));
+                addResult('storage-results', 'Carta di test aggiunta', 'success');
+            } catch (error) {
+                addResult('storage-results', `Errore aggiunta carta: ${error.message}`, 'error');
+            }
+        }
+
+        function testSearchCards() {
+            clearResults('storage-results');
+            try {
+                const data = JSON.parse(localStorage.getItem('tesserapp_data') || '{"cards": []}');
+                const searchTerm = 'Test';
+                const filtered = data.cards.filter(card => 
+                    card.name.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+                
+                addResult('storage-results', `Ricerca completata: ${filtered.length} risultati`, 'success');
+            } catch (error) {
+                addResult('storage-results', `Errore ricerca: ${error.message}`, 'error');
+            }
+        }
+
+        function testExportImport() {
+            clearResults('storage-results');
+            try {
+                const data = localStorage.getItem('tesserapp_data');
+                const exportData = {
+                    cards: JSON.parse(data || '{"cards": []}').cards,
+                    exportDate: new Date().toISOString(),
+                    version: '1.0.0'
+                };
+                
+                const jsonString = JSON.stringify(exportData, null, 2);
+                addResult('storage-results', `Export completato: ${jsonString.length} caratteri`, 'success');
+            } catch (error) {
+                addResult('storage-results', `Errore export: ${error.message}`, 'error');
+            }
+        }
+
+        // Test Scanner
+        async function testCameraAccess() {
+            clearResults('scanner-results');
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    addResult('scanner-results', 'API fotocamera non supportata', 'error');
+                    return;
+                }
+                
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                stream.getTracks().forEach(track => track.stop());
+                addResult('scanner-results', 'Accesso fotocamera funzionante', 'success');
+            } catch (error) {
+                addResult('scanner-results', `Errore accesso fotocamera: ${error.message}`, 'error');
+            }
+        }
+
+        function testZXing() {
+            clearResults('scanner-results');
+            if (typeof ZXing !== 'undefined') {
+                addResult('scanner-results', 'Libreria ZXing caricata', 'success');
+            } else {
+                addResult('scanner-results', 'Libreria ZXing non caricata', 'error');
+            }
+        }
+
+        function testBarcodeGeneration() {
+            clearResults('scanner-results');
+            try {
+                if (typeof ZXing !== 'undefined') {
+                    const writer = new ZXing.BarcodeWriter();
+                    const canvas = writer.write('1234567890', 200, 100);
+                    addResult('scanner-results', 'Generazione codice a barre funzionante', 'success');
+                } else {
+                    addResult('scanner-results', 'ZXing non disponibile per test', 'warning');
+                }
+            } catch (error) {
+                addResult('scanner-results', `Errore generazione codice: ${error.message}`, 'error');
+            }
+        }
+
+        // Test UI
+        function testThemeToggle() {
+            clearResults('ui-results');
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            addResult('ui-results', `Tema cambiato da ${currentTheme} a ${newTheme}`, 'success');
+        }
+
+        function testResponsive() {
+            clearResults('ui-results');
+            const width = window.innerWidth;
+            let breakpoint = 'desktop';
+            
+            if (width < 768) breakpoint = 'mobile';
+            else if (width < 1024) breakpoint = 'tablet';
+            
+            addResult('ui-results', `Viewport: ${width}px (${breakpoint})`, 'info');
+        }
+
+        function testAccessibility() {
+            clearResults('ui-results');
+            const hasAriaLabels = document.querySelectorAll('[aria-label]').length > 0;
+            const hasAltText = document.querySelectorAll('img[alt]').length > 0;
+            
+            if (hasAriaLabels && hasAltText) {
+                addResult('ui-results', 'Accessibilità: ARIA labels e alt text presenti', 'success');
+            } else {
+                addResult('ui-results', 'Accessibilità: alcuni elementi mancanti', 'warning');
+            }
+        }
+
+        // Test Performance
+        function testLoadTime() {
+            clearResults('performance-results');
+            const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+            addResult('performance-results', `Tempo di caricamento: ${loadTime}ms`, 'info');
+        }
+
+        function testMemoryUsage() {
+            clearResults('performance-results');
+            if ('memory' in performance) {
+                const memory = performance.memory;
+                const usedMB = Math.round(memory.usedJSHeapSize / 1024 / 1024);
+                const totalMB = Math.round(memory.totalJSHeapSize / 1024 / 1024);
+                addResult('performance-results', `Memoria: ${usedMB}MB / ${totalMB}MB`, 'info');
+            } else {
+                addResult('performance-results', 'Informazioni memoria non disponibili', 'warning');
+            }
+        }
+
+        function testCache() {
+            clearResults('performance-results');
+            if ('caches' in window) {
+                caches.keys().then(cacheNames => {
+                    const tesserappCaches = cacheNames.filter(name => name.includes('tesserapp'));
+                    addResult('performance-results', `Cache TesserApp: ${tesserappCaches.length}`, 'info');
+                });
+            } else {
+                addResult('performance-results', 'Cache API non supportata', 'warning');
+            }
+        }
+
+        // Test automatici all'avvio
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                testServiceWorker();
+                testManifest();
+                testLocalStorage();
+                testZXing();
+                testResponsive();
+                testLoadTime();
+            }, 1000);
+        });
+    </script>
+</body>
+</html> 

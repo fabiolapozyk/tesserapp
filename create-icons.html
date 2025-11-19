@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generatore Icone TesserApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .icon-container {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            background: white;
+        }
+        .download-btn {
+            display: block;
+            margin-top: 5px;
+            padding: 5px 10px;
+            background: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Generatore Icone TesserApp</h1>
+    <p>Genera icone per la PWA. Clicca su "Scarica" per salvare ogni icona.</p>
+    
+    <div id="icons"></div>
+
+    <script>
+        const sizes = [16, 32, 72, 96, 128, 144, 152, 192, 384, 512];
+        const iconsContainer = document.getElementById('icons');
+
+        function createIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Sfondo
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#2196F3');
+            gradient.addColorStop(1, '#1976D2');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+
+            // Bordo arrotondato
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, size * 0.2);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+
+            // Icona carta di credito
+            const cardWidth = size * 0.6;
+            const cardHeight = size * 0.4;
+            const cardX = (size - cardWidth) / 2;
+            const cardY = (size - cardHeight) / 2;
+
+            // Carta
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.roundRect(cardX, cardY, cardWidth, cardHeight, size * 0.05);
+            ctx.fill();
+
+            // Bande magnetiche
+            ctx.fillStyle = '#333';
+            ctx.fillRect(cardX + size * 0.1, cardY + size * 0.15, cardWidth - size * 0.2, size * 0.1);
+
+            // Chip
+            ctx.fillStyle = '#FFD700';
+            ctx.fillRect(cardX + size * 0.1, cardY + size * 0.3, size * 0.15, size * 0.12);
+
+            // Testo "TA"
+            ctx.fillStyle = '#2196F3';
+            ctx.font = `bold ${size * 0.2}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.fillText('TA', size / 2, cardY + cardHeight + size * 0.25);
+
+            return canvas;
+        }
+
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Genera tutte le icone
+        sizes.forEach(size => {
+            const container = document.createElement('div');
+            container.className = 'icon-container';
+
+            const canvas = createIcon(size);
+            container.appendChild(canvas);
+
+            const downloadBtn = document.createElement('a');
+            downloadBtn.href = '#';
+            downloadBtn.className = 'download-btn';
+            downloadBtn.textContent = `Scarica ${size}x${size}`;
+            downloadBtn.onclick = (e) => {
+                e.preventDefault();
+                downloadCanvas(canvas, `icon-${size}x${size}.png`);
+            };
+
+            container.appendChild(downloadBtn);
+            iconsContainer.appendChild(container);
+        });
+
+        // Polyfill per roundRect se non supportato
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,108 @@
+{
+  "cards": [
+    {
+      "id": "coop_001",
+      "name": "Coop",
+      "cardNumber": "1234567890123",
+      "barcodeType": "EAN_13",
+      "category": "supermercato",
+      "color": "#0066CC",
+      "dateAdded": "2024-01-15T10:30:00.000Z",
+      "lastUsed": "2024-01-20T14:45:00.000Z",
+      "notes": "Carta principale per spesa settimanale",
+      "favorite": true
+    },
+    {
+      "id": "esselunga_001",
+      "name": "Esselunga",
+      "cardNumber": "9876543210987",
+      "barcodeType": "CODE_128",
+      "category": "supermercato",
+      "color": "#FF6600",
+      "dateAdded": "2024-01-10T09:15:00.000Z",
+      "lastUsed": "2024-01-18T16:20:00.000Z",
+      "notes": "Per prodotti freschi e biologici",
+      "favorite": false
+    },
+    {
+      "id": "carrefour_001",
+      "name": "Carrefour",
+      "cardNumber": "4567891230456",
+      "barcodeType": "EAN_13",
+      "category": "supermercato",
+      "color": "#FF0000",
+      "dateAdded": "2024-01-05T11:00:00.000Z",
+      "lastUsed": "2024-01-12T13:30:00.000Z",
+      "notes": "Conveniente per offerte",
+      "favorite": false
+    },
+    {
+      "id": "farmacia_001",
+      "name": "Farmacia Comunale",
+      "cardNumber": "FARM123456",
+      "barcodeType": "CODE_39",
+      "category": "farmacia",
+      "color": "#00AA00",
+      "dateAdded": "2024-01-08T15:45:00.000Z",
+      "lastUsed": "2024-01-19T10:15:00.000Z",
+      "notes": "Farmacia di fiducia",
+      "favorite": true
+    },
+    {
+      "id": "cartoleria_001",
+      "name": "Cartoleria Centro",
+      "cardNumber": "CART789012",
+      "barcodeType": "CODE_128",
+      "category": "cartoleria",
+      "color": "#9933CC",
+      "dateAdded": "2024-01-12T14:20:00.000Z",
+      "lastUsed": "2024-01-16T09:30:00.000Z",
+      "notes": "Per materiale ufficio e scuola",
+      "favorite": false
+    },
+    {
+      "id": "lidl_001",
+      "name": "Lidl",
+      "cardNumber": "LIDL456789",
+      "barcodeType": "QR_CODE",
+      "category": "supermercato",
+      "color": "#0066AA",
+      "dateAdded": "2024-01-03T12:00:00.000Z",
+      "lastUsed": "2024-01-17T17:45:00.000Z",
+      "notes": "Ottimi prezzi su prodotti base",
+      "favorite": false
+    },
+    {
+      "id": "conad_001",
+      "name": "Conad",
+      "cardNumber": "CONAD123456789",
+      "barcodeType": "EAN_13",
+      "category": "supermercato",
+      "color": "#FF8800",
+      "dateAdded": "2024-01-01T08:30:00.000Z",
+      "lastUsed": "2024-01-14T11:20:00.000Z",
+      "notes": "Supermercato sotto casa",
+      "favorite": true
+    },
+    {
+      "id": "altro_001",
+      "name": "Pizzeria Da Mario",
+      "cardNumber": "PIZZA001",
+      "barcodeType": "CODE_128",
+      "category": "altro",
+      "color": "#CC3300",
+      "dateAdded": "2024-01-20T19:00:00.000Z",
+      "lastUsed": "2024-01-20T19:00:00.000Z",
+      "notes": "Pizzeria preferita - sconto 10%",
+      "favorite": true
+    }
+  ],
+  "settings": {
+    "theme": "auto",
+    "barcodeSize": "medium",
+    "lastSync": "2024-01-20T20:00:00.000Z",
+    "version": "1.0.0"
+  },
+  "exportDate": "2024-01-20T20:00:00.000Z",
+  "version": "1.0.0"
+} 

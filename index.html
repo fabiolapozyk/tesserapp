@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TesserApp - Gestisci le tue carte fedeltà dei supermercati">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TesserApp">
+    
+    <title>TesserApp - Carte Fedeltà</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16x16.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app" class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-credit-card"></i>
+                    TesserApp
+                </h1>
+                <div class="header-actions">
+                    <button id="searchToggle" class="btn-icon" aria-label="Cerca carte">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeToggle" class="btn-icon" aria-label="Cambia tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="settingsBtn" class="btn-icon" aria-label="Impostazioni">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div id="searchBar" class="search-bar hidden">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Cerca carte fedeltà..." class="search-input">
+                    <button id="searchClear" class="search-clear" aria-label="Pulisci ricerca">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home View -->
+            <div id="homeView" class="view active">
+                <div class="cards-container">
+                    <div id="cardsList" class="cards-list">
+                        <!-- Cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div id="emptyState" class="empty-state hidden">
+                        <div class="empty-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Nessuna carta fedeltà</h3>
+                        <p>Aggiungi la tua prima carta fedeltà per iniziare</p>
+                        <button id="addFirstCard" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Aggiungi Carta
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Card View -->
+            <div id="addCardView" class="view">
+                <div class="view-header">
+                    <button class="btn-back" onclick="app.navigateTo('home')">
+                        <i class="fas fa-arrow-left"></i>
+                        Indietro
+                    </button>
+                    <h2>Aggiungi Carta Fedeltà</h2>
+                </div>
+                
+                <div class="add-card-content">
+                    <div class="add-methods">
+                        <button id="scanCardBtn" class="add-method-btn">
+                            <div class="method-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="method-content">
+                                <h3>Scansiona Codice</h3>
+                                <p>Usa la fotocamera per scansionare il codice a barre</p>
+                            </div>
+                        </button>
+                        
+                        <button id="manualCardBtn" class="add-method-btn">
+                            <div class="method-icon">
+                                <i class="fas fa-keyboard"></i>
+                            </div>
+                            <div class="method-content">
+                                <h3>Inserimento Manuale</h3>
+                                <p>Inserisci manualmente i dati della carta</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scanner View -->
+            <div id="scannerView" class="view">
+                <div class="view-header">
+                    <button class="btn-back" onclick="app.navigateTo('addCard')">
+                        <i class="fas fa-arrow-left"></i>
+                        Indietro
+                    </button>
+                    <h2>Scansiona Codice</h2>
+                </div>
+                
+                <div class="scanner-content">
+                    <div class="scanner-container">
+                        <video id="scannerVideo" class="scanner-video" autoplay muted playsinline></video>
+                        <div class="scanner-overlay">
+                            <div class="scanner-frame"></div>
+                            <div class="scanner-instructions">
+                                <p>Posiziona il codice a barre all'interno del riquadro</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scanner-controls">
+                        <button id="toggleFlash" class="btn btn-secondary">
+                            <i class="fas fa-lightbulb"></i>
+                            Flash
+                        </button>
+                        <button id="switchCamera" class="btn btn-secondary">
+                            <i class="fas fa-sync"></i>
+                            Cambia Camera
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manual Add View -->
+            <div id="manualAddView" class="view">
+                <div class="view-header">
+                    <button class="btn-back" onclick="app.navigateTo('addCard')">
+                        <i class="fas fa-arrow-left"></i>
+                        Indietro
+                    </button>
+                    <h2>Inserimento Manuale</h2>
+                </div>
+                
+                <div class="form-container">
+                    <form id="cardForm" class="card-form">
+                        <div class="form-group">
+                            <label for="cardName">Nome Supermercato *</label>
+                            <input type="text" id="cardName" name="name" required placeholder="Es. Coop, Esselunga, Carrefour">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardNumber">Numero Carta *</label>
+                            <input type="text" id="cardNumber" name="cardNumber" required placeholder="Inserisci il numero della carta">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardCategory">Categoria</label>
+                            <select id="cardCategory" name="category">
+                                <option value="supermercato">Supermercato</option>
+                                <option value="farmacia">Farmacia</option>
+                                <option value="cartoleria">Cartoleria</option>
+                                <option value="altro">Altro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardColor">Colore</label>
+                            <input type="color" id="cardColor" name="color" value="#2196F3">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardNotes">Note</label>
+                            <textarea id="cardNotes" name="notes" placeholder="Note opzionali..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="app.navigateTo('addCard')">
+                                Annulla
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Salva Carta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Card Detail View -->
+            <div id="cardDetailView" class="view">
+                <div class="view-header">
+                    <button class="btn-back" onclick="app.navigateTo('home')">
+                        <i class="fas fa-arrow-left"></i>
+                        Indietro
+                    </button>
+                    <div class="header-actions">
+                        <button id="editCardBtn" class="btn-icon" aria-label="Modifica carta">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button id="deleteCardBtn" class="btn-icon" aria-label="Elimina carta">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-detail-content">
+                    <div id="cardDetailInfo" class="card-detail-info">
+                        <!-- Card info will be dynamically inserted here -->
+                    </div>
+                    
+                    <div class="card-barcode-container">
+                        <div id="barcodeDisplay" class="barcode-display">
+                            <!-- Barcode will be rendered here -->
+                        </div>
+                        <div class="barcode-info">
+                            <p class="barcode-number" id="barcodeNumber"></p>
+                            <p class="barcode-type" id="barcodeType"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions">
+                        <button id="copyNumberBtn" class="btn btn-secondary">
+                            <i class="fas fa-copy"></i>
+                            Copia Numero
+                        </button>
+                        <button id="shareCardBtn" class="btn btn-secondary">
+                            <i class="fas fa-share"></i>
+                            Condividi
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Card View -->
+            <div id="editCardView" class="view">
+                <div class="view-header">
+                    <button class="btn-back" onclick="app.navigateTo('cardDetail')">
+                        <i class="fas fa-arrow-left"></i>
+                        Indietro
+                    </button>
+                    <h2>Modifica Carta</h2>
+                </div>
+                
+                <div class="form-container">
+                    <form id="editCardForm" class="card-form">
+                        <!-- Same form fields as manual add, will be populated with current data -->
+                    </form>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settingsView" class="view">
+                <div class="view-header">
+                    <button class="btn-back" onclick="app.navigateTo('home')">
+                        <i class="fas fa-arrow-left"></i>
+                        Indietro
+                    </button>
+                    <h2>Impostazioni</h2>
+                </div>
+                
+                <div class="settings-content">
+                    <div class="settings-section">
+                        <h3>Aspetto</h3>
+                        <div class="setting-item">
+                            <label for="themeSetting">Tema</label>
+                            <select id="themeSetting" class="setting-select">
+                                <option value="auto">Automatico</option>
+                                <option value="light">Chiaro</option>
+                                <option value="dark">Scuro</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="barcodeSizeSetting">Dimensione Codici</label>
+                            <select id="barcodeSizeSetting" class="setting-select">
+                                <option value="small">Piccola</option>
+                                <option value="medium">Media</option>
+                                <option value="large">Grande</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Dati</h3>
+                        <div class="setting-item">
+                            <button id="exportDataBtn" class="btn btn-secondary">
+                                <i class="fas fa-download"></i>
+                                Esporta Dati
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <button id="importDataBtn" class="btn btn-secondary">
+                                <i class="fas fa-upload"></i>
+                                Importa Dati
+                            </button>
+                            <input type="file" id="importFile" accept=".json" style="display: none;">
+                        </div>
+                        <div class="setting-item">
+                            <button id="clearDataBtn" class="btn btn-danger">
+                                <i class="fas fa-trash"></i>
+                                Cancella Tutti i Dati
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Informazioni</h3>
+                        <div class="app-info">
+                            <p><strong>Versione:</strong> <span id="appVersion">1.0.0</span></p>
+                            <p><strong>Sviluppato da:</strong> TesserApp Team</p>
+                            <p>TesserApp è un'app per gestire le tue carte fedeltà in modo semplice e sicuro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button id="fab" class="fab" aria-label="Aggiungi carta fedeltà">
+            <i class="fas fa-plus"></i>
+        </button>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner"></div>
+            <p>Caricamento...</p>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+
+        <!-- Confirmation Modal -->
+        <div id="confirmModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="confirmTitle">Conferma</h3>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmMessage">Sei sicuro di voler procedere?</p>
+                </div>
+                <div class="modal-actions">
+                    <button id="confirmCancel" class="btn btn-secondary">Annulla</button>
+                    <button id="confirmOk" class="btn btn-danger">Conferma</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@zxing/library@latest/umd/index.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html> 

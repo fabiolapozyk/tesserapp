@@ -1,0 +1,47 @@
+{
+  "name": "tesserapp",
+  "version": "1.0.0",
+  "description": "Progressive Web App per gestire carte fedeltà dei supermercati",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -p 8000",
+    "dev": "npx live-server --port=8000 --open=/",
+    "build": "echo 'No build step required for static PWA'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linter configured'",
+    "format": "echo 'No formatter configured'"
+  },
+  "keywords": [
+    "pwa",
+    "progressive-web-app",
+    "loyalty-cards",
+    "barcode-scanner",
+    "offline",
+    "mobile-first",
+    "javascript",
+    "html5",
+    "css3"
+  ],
+  "author": "TesserApp Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/tesserapp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/tesserapp/issues"
+  },
+  "homepage": "https://github.com/yourusername/tesserapp#readme",
+  "devDependencies": {
+    "serve": "^14.2.1",
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+} 
